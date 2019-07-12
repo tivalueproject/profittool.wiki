@@ -1,1 +1,138 @@
-# Supernode Profit Tool User Guide
+# Supernode Profit Tool User Guide - 超级节点收益工具用户指南
+This tool is used for TiValue spos supernode to count minting profits in period, calculate the amount needed to paid to each user, and pay profit to users.  
+该工具用于辅助TiValue spos超级节点统计周期内的铸币收益，计算每个用户发放的收益数量，并发给用户。
+
+# Pull codes - 拉取代码
+````
+$ git clone https://github.com/tivalueproject/profittool.git
+$ cd profittool
+$ git submodule init
+$ git submodule update
+````
+
+# Install pytvspos - 安装pytvspos
+This tool depends on [pytvspos](https://github.com/tivalueproject/pytvspos), so the dependancies of pytvspos needs to be installed first.  
+该工具依赖于项目[pytvspos](https://github.com/tivalueproject/pytvspos)。因此需要先安装pytvspos的依赖。
+
+## Install Python - 安装python
+Install Python and PIP in your machine. Both Python 2.7 and 3 are supported. In this instruction, we just use Python 3.6 as example.  
+在您的主机上安装Python和PIP，本项目支持在Python 2.7和3上运行。本文档以Python 3.6为例。
+````
+$ sudo apt-get install python3.6 python3-dev
+$ curl "https://bootstrap.pypa.io/get-pip.py" -o "get-pip.py"
+$ python3 get-pip.py
+````
+
+## install the required library - 安装项目所需的依赖库
+````
+$ pip3 install -r ./pytvspos/requirements.txt
+````
+
+# Install xlwt and xlrd - 安装 xlwt 和 xlrd
+````
+$ pip3 install xlwt
+$ pip3 install xlrd
+````
+
+# User guide - 使用说明
+Run this command to start  
+运行该命令启动
+````
+$ python3 main.py
+````
+Then this Operation Menu appears. You can input 1,2,3,4 to Execute an operation, or 0 to quit.  
+然后会出现这个操作菜单。输入1,2,3,4执行相应的操作，或者0退出。
+````
+Operation Menu:
+1. Count profits from chain
+2. Load profits data from excel
+3. Pay profits
+4. Print profits
+0. Quit
+
+Enter an option: 
+````
+## 1. Count profits from chain - 从链上统计收益
+Inputing 1 can count the supernode profits since the given block number, and list all leases across the full period, calculate the amount to pay for each period, and export to excel automatically.(Need to select mainnet or testnet, and input supernode address, fee rate, last profits payment end height successively)  
+输入1，可以统计从指定高度开始之后到当前确认区块的超级节点收益，并列出完整周期内该节点的所有租约，计算每个租约的应发收益，然后自动导出到excel。
+（需要选择主网或测试网、并依次输入超级节点地址、超级节点费率、上次发送收益的区块高度）统计收益需要一定的时间，其过程中会显示当前统计进度。
+
+````
+Enter an option: 1
+Choose mainnet(1) or testnet(2): 1
+Chain_name:  mainnet
+Enter address for supernode: tvK9LthxPHcwMxxacyCH3u6sm3jpvRJFa4q
+Address:  tvK9LthxPHcwMxxacyCH3u6sm3jpvRJFa4q
+Enter fee_rate for supernode: 0.2
+Fee_rate:  0.2
+Enter last profits payment end height: 777000
+Last Height:  777000
+Chain Height: 792314
+Now Block:792314 Time: 2019-07-12 01:43:44
+Last Block:777000 Time: 2019-07-11 02:29:08
+calculating 777001 ==> 792283
+777001 ==> 792283 minting_total: 277400000000
+====================================
+chain_name:		mainnet
+address:		tvK9LthxPHcwMxxacyCH3u6sm3jpvRJFa4q
+start_height:		777001
+end_height:		792283
+minting_total:		277400000000
+fee_rate:		0.2
+minting_average_balance:		1106348006563128
+available_balance:		0
+leases_total:		1500567580000000
+====================================
+address					lease_height	amount	amount_to_pay
+tvQFC5obUm9ChjDFLKTKqBa7Si8NUXKPivR	758916	566580000000	83791916
+tvBLKjXW8MrASXyCdYXaBozdTLDc27Bqdkt	660598	1000000000000000	147890706795
+tv2ipwDoy3tBK5JfQ5U9u2y1cjDU2YAEmT8	765369	1000000000	147890
+tvBLKjXW8MrASXyCdYXaBozdTLDc27Bqdkt	748543	500000000000000	73945353397
+------------------------------------
+total						1500567580000000	221919999998
+Profits data saved into [tvK9LthxPHcwMxxacyCH3u6sm3jpvRJFa4q_792283.xls].
+````
+## 2. Load profits data from excel - 从excel加载数据
+
+Inputing 2 can load profits data from excel, which is exported from option 1, then print it into screen.  
+输入2，可以从选项1导出的excel加载收益数据，然后打印到屏幕。
+````
+Enter an option: 2
+Enter excel filename: tvK9LthxPHcwMxxacyCH3u6sm3jpvRJFa4q_792283.xls
+Profits data loaded from [tvK9LthxPHcwMxxacyCH3u6sm3jpvRJFa4q_792283.xls] successfully.
+====================================
+chain_name:		mainnet
+address:		tvK9LthxPHcwMxxacyCH3u6sm3jpvRJFa4q
+start_height:		777001
+end_height:		792283
+minting_total:		277400000000
+fee_rate:		0.2
+minting_average_balance:		1106348006563128
+available_balance:		0
+leases_total:		1500567580000000
+====================================
+address					lease_height	amount	amount_to_pay
+tvQFC5obUm9ChjDFLKTKqBa7Si8NUXKPivR	758916	566580000000	83791916
+tvBLKjXW8MrASXyCdYXaBozdTLDc27Bqdkt	660598	1000000000000000	147890706795
+tv2ipwDoy3tBK5JfQ5U9u2y1cjDU2YAEmT8	765369	1000000000	147890
+tvBLKjXW8MrASXyCdYXaBozdTLDc27Bqdkt	748543	500000000000000	73945353397
+------------------------------------
+total						1500567580000000	221919999998
+````
+## 3. Pay profits - 发放收益
+Inputing 3 can pay profits to all leases' user from the profits data which is either counted from option 1 or loaded from option 2. You need to input an private key of an affordable address for all profits needed to pay.  
+输入3，可以给所有租约用户发放收益，发放的收益数据来源可以是选项1刚计算得出的，也可以是选项2加载的。需要输入一个能负担得起所有应发收益的地址的私钥。
+````
+Enter an option: 3
+Enter private key for sender: 
+
+````
+After inputing a valid private key, the paymanet transaction for all profits will be sent automatically. Then all successfuly sent trasactions will be exported into a excel postfixed with **_sent**. After a while, you can verify whether the sent transactions are successfully confirmed.  
+输入合法的私钥后，发放所有收益的交易会自动发送。并且所有发送成功的交易会导出到一个后缀为 **_sent** 的excel文件。稍后可以通过交易id在区块浏览器上查询是否发送收益已成功到账。  
+
+If any transactions sent failed, an excel postfixed with **_payfailed** is generated, whose format is the some with the excel exported from option 1, and can be loaded by option 2 then resend all failed transactions by option 3.  
+如果有交易发送失败，则会生成一个后缀为 **_payfailed**的excel文件，该文件格式与选项1导出的文件完全一样，稍后可以直接通过选项2加载该文件然后通过选项3重新发送交易。
+
+## 4. Print profits - 打印收益
+Print the profits data on the screen.  
+将收益数据打印到屏幕。
