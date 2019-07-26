@@ -2,6 +2,18 @@
 This tool is used for TiValue spos supernode to count minting profits in period, calculate the amount needed to paid to each user, and pay profit to users.  
 该工具用于辅助TiValue spos超级节点统计周期内的铸币收益，计算每个用户发放的收益数量，并发给用户。
 
+The supernode administrator needs to define a cycle for profits(e.g. every working day, 15:00), and whenever use this tool at that time, the total minting tv in the period and the amount to pay for each user could be calculated and exported into excel.  
+超级节点管理者需要确定一个收益统计周期（比如每个工作日15：00统计和发放），然后每次在此时刻使用此工具，可计算出指定超级节点地址的周期内产出和每个用户的应发收益，统计完成之后会生成excel表。
+
+Once amount to pay in excel is correct after check, the profit for each can be sent. The private key is needed when sending profits. For the purpose of security, it is suggested that the private key is stored in the USB flash disk, isolating from the network, and input it only when paying the profits.  
+对excel进行核对确认无误后，可以一键发放收益。发放收益时需要输入出账地址的私钥。安全起见，建议将挖矿收益发放地址设置为冷钱包地址，并将其私钥保存在U盘或其它安全的地方与网络隔离，仅在每次发放收益时输入私钥。
+
+The formula for the profits is as below:  
+**The leasing reward to user A = (The balance leasing to the supernode from user A and lasting the full period /The balance leasing to the supernode from all users and lasting the full period + the balance for the supernode itself) * all minting tv coins in the period * (1 - feerate for the supernode)**  
+收益计算公式如下：  
+**给用户A的租赁奖励 = (用户A抵押给该超级节点并经过完整周期的余额/所有用户抵押给该超级节点并经过完整周期的余额+超级节点自身的余额) * 周期内所有铸币产出 * (1 - 超级节点费率)**
+
+
 # Pull codes - 拉取代码
 ````
 $ git clone https://github.com/tivalueproject/profittool.git
