@@ -14,6 +14,20 @@ The formula for the profits is as below:
 **给用户A的租赁奖励 = (用户A抵押给该超级节点并经过完整周期的余额/所有用户抵押给该超级节点并经过完整周期的余额+超级节点自身的余额) * 周期内所有铸币产出 * (1 - 超级节点费率)**
 
 
+The profits payment transactions will attach such format attachment(encoded with base58):
+````
+PROFITS://<lease ID>|<period start height>|<period end height>
+````
+给用户发收益的交易会带有如下格式的备注(以base58编码)：
+````
+PROFITS://<租约ID>|<周期起始高度>|<周期结束高度>
+````
+e.g.  
+例如：  
+````
+PROFITS://7D2QpHiLpi6tq4hEVYFfztMsAKyoPLGqB2WASjToi2QZ|1207541|1250607
+````
+
 # Pull codes - 拉取代码
 ````
 $ git clone https://github.com/tivalueproject/profittool.git
