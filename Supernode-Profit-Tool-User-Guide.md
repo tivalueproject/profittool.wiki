@@ -71,9 +71,13 @@ $ pip3 install xlrd
 ## Install Python - 安装python
 Install Python and PIP in your machine. Both Python 2.7 and 3 are supported. In this instruction, we just use Python 3.6 as example.  
 在您的主机上安装Python和PIP，本项目支持在Python 2.7和3上运行。本文档以Python 3.6为例。  
+
 For windows user, you can download the lastest version of python and install it from its official website.  
 windows用户可以从python官网下载最新版本的python直接安装：  
-https://www.python.org/
+https://www.python.org/  
+
+Make sure the **pip**(default is checked) in the Optional Features and the **Add Python to environment variables**(default is unchecked) in the Advanced Options are both checked, otherwise the pip3 command is not able to use, making the required libraries not able to install.   
+安装时请注意在Optional Features中把**pip**勾选上（默认为勾选），并在Advanced Options中把**Add Python to environment variables**勾选上（默认没有勾选），否则pip3命令不能使用，无法安装项目依赖。
 
 ## Install git - 安装git
 For windows user, you can download the lastest version of git and install it from its official website.  
