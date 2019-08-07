@@ -13,7 +13,6 @@ The formula for the profits is as below:
 收益计算公式如下：  
 **给用户A的租赁奖励 = (用户A抵押给该超级节点并经过完整周期的余额/所有用户抵押给该超级节点并经过完整周期的余额+超级节点自身的余额) * 周期内所有铸币产出 * (1 - 超级节点费率)**
 
-
 The profits payment transactions will attach such format attachment(encoded with base58):
 ````
 PROFITS://<lease ID>|<period start height>|<period end height>
@@ -28,17 +27,7 @@ e.g.
 PROFITS://7D2QpHiLpi6tq4hEVYFfztMsAKyoPLGqB2WASjToi2QZ|1207541|1250607
 ````
 
-# Pull codes - 拉取代码
-````
-$ git clone https://github.com/tivalueproject/profittool.git
-$ cd profittool
-$ git submodule init
-$ git submodule update
-````
-
-# Install pytvspos - 安装pytvspos
-This tool depends on [pytvspos](https://github.com/tivalueproject/pytvspos), so the dependancies of pytvspos needs to be installed first.  
-该工具依赖于项目[pytvspos](https://github.com/tivalueproject/pytvspos)。因此需要先安装pytvspos的依赖。
+# Install(for Linux) - 安装(在linux系统下)
 
 ## Install Python - 安装python
 Install Python and PIP in your machine. Both Python 2.7 and 3 are supported. In this instruction, we just use Python 3.6 as example.  
@@ -49,23 +38,97 @@ $ curl "https://bootstrap.pypa.io/get-pip.py" -o "get-pip.py"
 $ python3 get-pip.py
 ````
 
-## install the required library - 安装项目所需的依赖库
+## Install git - 安装git
+````
+$ sudo apt-get install git
+````
+
+## Pull codes - 拉取代码
+````
+$ git clone https://github.com/tivalueproject/profittool.git
+$ cd profittool
+$ git submodule init
+$ git submodule update
+````
+
+## Install pytvspos - 安装pytvspos
+This tool depends on [pytvspos](https://github.com/tivalueproject/pytvspos), so the dependancies of pytvspos needs to be installed first.  
+该工具依赖于项目[pytvspos](https://github.com/tivalueproject/pytvspos)。因此需要先安装pytvspos的依赖。
+
+### install the required library - 安装项目所需的依赖库
 ````
 $ pip3 install -r ./pytvspos/requirements.txt
 ````
 
-# Install xlwt and xlrd - 安装 xlwt 和 xlrd
+## Install xlwt and xlrd - 安装 xlwt 和 xlrd
 ````
 $ pip3 install xlwt
 $ pip3 install xlrd
 ````
 
+# Install(for Windows) - 安装(在windows系统下)
+
+## Install Python - 安装python
+Install Python and PIP in your machine. Both Python 2.7 and 3 are supported. In this instruction, we just use Python 3.6 as example.  
+在您的主机上安装Python和PIP，本项目支持在Python 2.7和3上运行。本文档以Python 3.6为例。  
+For windows user, you can download the lastest version of python and install it from its official website.  
+windows用户可以从python官网下载最新版本的python直接安装：  
+https://www.python.org/
+
+## Install git - 安装git
+For windows user, you can download the lastest version of git and install it from its official website.  
+windows用户可以从python官网下载最新版本的git直接安装：  
+https://git-scm.com/downloads
+
+## Install visual C++ 2015 build tool(windows only) - 安装visual C++ 2015 build tool(仅windows下需要)
+Under windows, The visual C++ 2015 build tool is required for curve25519 lib for python3. If you have visual C++ 2015 full installed, you can skip this step, otherwise you need to download and install visual C++ 2015 build tool from microsoft website.  
+在windows系统下,pytvspos的python3依赖库中的curve25519库需要用到visual C++ 2015 build tool.如果你的系统已经完整安装了visual C++ 2015，可以跳过此步，否则需要从微软官网下载和安装visual C++ 2015 build tool。  
+https://www.microsoft.com/en-us/download/details.aspx?id=48159
+
+## Pull codes - 拉取代码
+Push \<WINDOWS ICON\>+R, then input cmd in the popup box and push Enter, the cmd window will be shown. Then swith into the diretory you want to install this tool in, e.g., input the following commands to switch into D:\tv:  
+输入<windows徽标>+R, 在弹出的输入框输入cmd，然后回车。会出现cmd窗口。然后进入你想安装的盘符和目录，比如想安装在D:\tv目录下，则输入以下命令进入该目录：  
+````
+C:\Users\admin> d:
+D:> mkdir \tv
+D:> cd \tv
+D:\tv>
+````
+Next, input the following commands to pull codes:  
+然后在当前目录下输入以下命令拉取代码：  
+````
+D:\tv> git clone https://github.com/tivalueproject/profittool.git
+D:\tv> cd profittool
+D:\tv\profittool> git submodule init
+D:\tv\profittool> git submodule update
+````
+## Install pytvspos - 安装pytvspos
+This tool depends on [pytvspos](https://github.com/tivalueproject/pytvspos), so the dependancies of pytvspos needs to be installed first.  
+该工具依赖于项目[pytvspos](https://github.com/tivalueproject/pytvspos)。因此需要先安装pytvspos的依赖。
+
+### install the required library - 安装项目所需的依赖库
+````
+D:\tv\profittool> pip3 install -r ./pytvspos/requirements.txt
+````
+
+## Install xlwt and xlrd - 安装 xlwt 和 xlrd
+````
+D:\tv\profittool> pip3 install xlwt
+D:\tv\profittool> pip3 install xlrd
+````
+
 # User guide - 使用说明
 Run this command to start  
-运行该命令启动
+运行该命令启动  
+liunx
 ````
 $ python3 main.py
 ````
+windows
+````
+D:\tv\profittool> py main.py
+````
+
 Then this Operation Menu appears. You can input 1,2,3,4 to Execute an operation, or 0 to quit.  
 然后会出现这个操作菜单。输入1,2,3,4执行相应的操作，或者0退出。
 ````
