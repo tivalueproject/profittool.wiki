@@ -87,7 +87,7 @@ https://git-scm.com/downloads
 ## Install visual C++ 2015 build tool(windows only) - 安装visual C++ 2015 build tool(仅windows下需要)
 Under windows, The visual C++ 2015 build tool is required for curve25519 lib for python3. If you have visual C++ 2015 full installed, you can skip this step, otherwise you need to download and install visual C++ 2015 build tool from microsoft website.  
 在windows系统下,pytvspos的python3依赖库中的curve25519库需要用到visual C++ 2015 build tool.如果你的系统已经完整安装了visual C++ 2015，可以跳过此步，否则需要从微软官网下载和安装visual C++ 2015 build tool。  
-https://www.microsoft.com/en-us/download/details.aspx?id=48159
+http://download.microsoft.com/download/5/F/7/5F7ACAEB-8363-451F-9425-68A90F98B238/visualcppbuildtools_full.exe
 
 ## Pull codes - 拉取代码
 Push \<WINDOWS ICON\>+R, then input cmd in the popup box and push Enter, the cmd window will be shown. Then swith into the diretory you want to install this tool in, e.g., input the following commands to switch into D:\tv:  
